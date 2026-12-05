@@ -1,5 +1,7 @@
 import ctypes
 import json
+import math
+import random
 import sys
 import tempfile
 import threading
@@ -7,8 +9,8 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QPoint, QThread, Signal, QUrl
-from PySide6.QtGui import QAction, QIcon, QPixmap
+from PySide6.QtCore import Qt, QPoint, QThread, QTimer, Signal, QUrl
+from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter, QPainterPath, QPen, QPixmap
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtWidgets import (
     QApplication,
@@ -36,6 +38,80 @@ BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_FULLBODY = BASE_DIR / "cmaid_robot.png"
 DEFAULT_ICON = BASE_DIR / "cmaid_icon.png"
 PORT = cmaid_agent.PORT
+
+class VoiceWaveWidget(QWidget):
+    """Neon glowing audio waveform visualizer active while CMaid speaks."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFixedHeight(44)
+        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.speaking = False
+        self.phase = 0.0
+        self.amp = 0.08
+        self.bits = [(random.uniform(0.25, 0.75), random.uniform(0.15, 0.65), random.choice(["0", "1"])) for _ in range(18)]
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.tick)
+        self.timer.start(30)
+
+    def set_speaking(self, state: bool):
+        self.speaking = state
+
+    def tick(self):
+        target_amp = 1.0 if self.speaking else 0.06
+        self.amp += (target_amp - self.amp) * 0.18
+        self.phase += 0.24 if self.speaking else 0.05
+        if self.speaking and random.random() < 0.35:
+            idx = random.randrange(len(self.bits))
+            self.bits[idx] = (random.uniform(0.24, 0.76), random.uniform(0.08, 0.65), random.choice(["0", "1"]))
+        self.update()
+
+    def paintEvent(self, event):
+        w = self.width()
+        h = self.height()
+        if w <= 0 or h <= 0:
+            return
+        mid = h * 0.56
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+
+        # Subtle floating binary sparks when speaking
+        if self.amp > 0.22:
+            p.setFont(QFont("Consolas", 8, QFont.Bold))
+            alpha = int(min(180, (self.amp - 0.15) * 210))
+            p.setPen(QColor(56, 189, 248, alpha))
+            for bx, by, ch in self.bits:
+                p.drawText(int(bx * w), int(by * (h * 0.55)), ch)
+
+        path = QPainterPath()
+        steps = 110
+        for i in range(steps + 1):
+            t = i / steps
+            x = t * w
+            # Bell-shaped Gaussian envelope: tall in center, flat at edges
+            norm = (t - 0.5) * 2.0
+            env = math.exp(-5.2 * norm * norm)
+            wave = (
+                math.sin(t * 22.0 - self.phase * 1.4) * 0.55
+                + math.sin(t * 37.0 + self.phase * 2.1) * 0.30
+                + math.cos(t * 13.0 - self.phase * 0.8) * 0.20
+            )
+            y = mid + wave * env * (h * 0.40) * self.amp
+            if i == 0:
+                path.moveTo(x, y)
+            else:
+                path.lineTo(x, y)
+
+        # Outer cyan glow + inner crisp white core
+        for width_px, alpha in ((7.0, 45), (3.6, 110)):
+            pen = QPen(QColor(34, 211, 238, alpha), width_px, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+            p.setPen(pen)
+            p.drawPath(path)
+
+        core_pen = QPen(QColor(240, 249, 255, 235), 1.6, Qt.SolidLine, Qt.RoundCap, Qt.RoundJoin)
+        p.setPen(core_pen)
+        p.drawPath(path)
+
 
 VOICE_CHOICES = [
     ("sunhi_sweet", "상큼하고 애교 있는 톤 (여성)"),
@@ -401,6 +477,7 @@ class CMaidDesktop(QWidget):
         self.audio_out = QAudioOutput(self)
         self.player.setAudioOutput(self.audio_out)
         self.audio_out.setVolume(0.95)
+        self.player.playbackStateChanged.connect(self.on_playback_changed)
 
         self.init_ui()
         self.init_tray()
@@ -478,6 +555,9 @@ class CMaidDesktop(QWidget):
 
         top.addLayout(right_col, 1)
         root.addLayout(top, 1)
+
+        self.wave = VoiceWaveWidget(self)
+        root.addWidget(self.wave)
 
         bar = QWidget()
         bar.setFixedHeight(52)
@@ -745,6 +825,10 @@ class CMaidDesktop(QWidget):
         w.ready.connect(self.on_tts_ready)
         self.workers.append(w)
         w.start()
+
+    def on_playback_changed(self, state):
+        if hasattr(self, "wave"):
+            self.wave.set_speaking(state == QMediaPlayer.PlayingState)
 
     def on_tts_ready(self, mp3_path: str):
         self.player.setSource(QUrl.fromLocalFile(mp3_path))

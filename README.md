@@ -20,9 +20,24 @@ The installer automatically:
 3. Installs `PySide6`, `edge-tts`, and `Pillow`
 4. Creates a Desktop shortcut (`CMaid`) and launches the assistant
 
+### Custom Folder Installation (`git clone`)
+
+If you prefer installing into a specific folder (e.g. `C:\Work\CMaid`):
+
+```powershell
+git clone https://github.com/1clickmake/CMaid.git
+cd CMaid
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+wscript.exe .\Start_CMaid.vbs
+```
+
 ---
 
 ## Key Features
+
+- **Neon Voice Waveform Visualizer**: Real-time glowing cyan audio sine wave with digital bit sparks reacting dynamically as CMaid speaks.
+- **4-Language UI & AI (`en` · `ko` · `ja` · `zh`) + 14 Neural Voices**: Switch interface and AI response language anytime, with 14 male & female voices across English, Korean, Japanese, and Chinese.
 
 - **True Transparent Overlay**: Frameless, always-on-top character with transparent background (`WA_TranslucentBackground`), draggable anywhere on screen, and auto-fading recent chat bubbles (no scrollbar clutter).
 - **Multi-Provider AI Brain**: Switch freely between **Google Gemini**, **Groq**, **OpenAI**, **OpenRouter**, or local **Ollama** in Settings (`⚙️`).

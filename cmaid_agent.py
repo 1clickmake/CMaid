@@ -17,11 +17,25 @@ EDGE_PATH = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 PORT = 38420
 
 VOICE_PRESETS = {
-    "sunhi_sweet": ("ko-KR-SunHiNeural", "+6Hz", "+5%"),
-    "sunhi_calm": ("ko-KR-SunHiNeural", "+0Hz", "+0%"),
-    "sunhi_cute": ("ko-KR-SunHiNeural", "+14Hz", "+10%"),
-    "sunhi_whisper": ("ko-KR-SunHiNeural", "-4Hz", "-6%"),
-    "nanami_jp": ("ja-JP-NanamiNeural", "+4Hz", "+2%"),
+    "en_f_aria": ("en-US-AriaNeural", "+0Hz", "+2%"),
+    "en_f_jenny": ("en-US-JennyNeural", "+0Hz", "+0%"),
+    "en_m_andrew": ("en-US-AndrewNeural", "+0Hz", "+0%"),
+    "en_m_guy": ("en-US-GuyNeural", "+0Hz", "+0%"),
+    "ko_f_sweet": ("ko-KR-SunHiNeural", "+6Hz", "+5%"),
+    "ko_f_calm": ("ko-KR-SunHiNeural", "+0Hz", "+0%"),
+    "ko_m_warm": ("ko-KR-InJoonNeural", "+0Hz", "+0%"),
+    "ko_m_multi": ("ko-KR-HyunsuMultilingualNeural", "+0Hz", "+0%"),
+    "ja_f_nanami": ("ja-JP-NanamiNeural", "+4Hz", "+2%"),
+    "ja_m_keita": ("ja-JP-KeitaNeural", "+0Hz", "+0%"),
+    "zh_f_xiaoxiao": ("zh-CN-XiaoxiaoNeural", "+0Hz", "+0%"),
+    "zh_m_yunxi": ("zh-CN-YunxiNeural", "+0Hz", "+0%"),
+}
+
+LANG_NAMES = {
+    "en": "English",
+    "ko": "Korean (한국어)",
+    "ja": "Japanese (日本語)",
+    "zh": "Chinese (中文)",
 }
 
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
@@ -70,17 +84,18 @@ SEARCH_ROOTS = [
 
 def default_config() -> dict:
     return {
+        "language": "en",
         "ai_provider": "gemini",
         "gemini_api_key": "",
         "ai_base_url": "https://api.groq.com/openai/v1",
         "ai_model": "gemini-2.5-flash",
         "ai_api_key": "",
         "assistant_name": "CMaid",
-        "persona_prompt": "너는 사용자의 유능하고 친절한 데스크탑 AI 비서 'CMaid'야. 명확하고 간결하며 다정하게 답해.",
-        "greeting_text": "안녕하세요! 데스크탑 AI 비서 CMaid입니다 🤖✨\n설정(⚙️)에서 API 키를 등록하고 무엇이든 시켜보세요!",
-        "input_placeholder": "명령을 입력하세요... (예: 내 PC 사양 확인, 바탕화면 정리)",
+        "persona_prompt": "You are CMaid, a helpful, concise, and friendly desktop AI assistant.",
+        "greeting_text": "",
+        "input_placeholder": "",
         "diary_path": str(DEFAULT_DIARY),
-        "voice_preset": "sunhi_sweet",
+        "voice_preset": "en_f_aria",
         "avatar_image_path": "",
         "icon_image_path": "",
         "auto_start": False,
@@ -465,6 +480,8 @@ def load_recent_diary(cfg: dict, max_lines: int = 60) -> str:
 def build_system_prompt(cfg: dict, mcp_tools: list[dict]) -> str:
     name = cfg.get("assistant_name", "CMaid")
     persona = cfg.get("persona_prompt", "")
+    lang_code = cfg.get("language", "en")
+    lang_label = LANG_NAMES.get(lang_code, "English")
     diary_ctx = load_recent_diary(cfg)
     mcp_desc = ""
     if mcp_tools:
@@ -474,8 +491,9 @@ def build_system_prompt(cfg: dict, mcp_tools: list[dict]) -> str:
             "  사용 가능한 MCP 도구:\n" + "\n".join(tool_lines)
         )
     return (
-        f"너의 이름은 '{name}'이야. {persona}\n"
-        f"[최근 기억(다이어리)]\n{diary_ctx}\n\n"
+        f"Your name is '{name}'. {persona}\n"
+        f"ALWAYS reply in {lang_label} unless the user explicitly asks for another language.\n"
+        f"[Recent Memory]\n{diary_ctx}\n\n"
         "가능한 action 목록:\n"
         '- "launch": 프로그램 실행 (target은 프로그램 이름만)\n'
         '- "find": 파일 단순 찾기/열기 (삭제 요청이 아닐 때만 사용, target은 파일명 키워드)\n'
@@ -696,8 +714,8 @@ class Handler(BaseHTTPRequestHandler):
                 import asyncio
                 import edge_tts
                 cfg = load_config()
-                preset_key = body.get("preset") or cfg.get("voice_preset", "sunhi_sweet")
-                voice, pitch, rate = VOICE_PRESETS.get(preset_key, VOICE_PRESETS["sunhi_sweet"])
+                preset_key = body.get("preset") or cfg.get("voice_preset", "en_f_aria")
+                voice, pitch, rate = VOICE_PRESETS.get(preset_key, VOICE_PRESETS["en_f_aria"])
                 async def synth():
                     comm = edge_tts.Communicate(txt, voice, rate=rate, pitch=pitch)
                     buf = bytearray()

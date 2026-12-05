@@ -114,12 +114,175 @@ class VoiceWaveWidget(QWidget):
 
 
 VOICE_CHOICES = [
-    ("sunhi_sweet", "상큼하고 애교 있는 톤 (여성)"),
-    ("sunhi_calm", "차분하고 다정한 톤 (여성)"),
-    ("sunhi_cute", "귀엽고 발랄한 소녀 톤 (여성)"),
-    ("sunhi_whisper", "나긋나긋 새벽 속삭임 톤 (여성)"),
-    ("nanami_jp", "일본어 여성 톤"),
+    ("en_f_aria", "English · Female (Aria - Bright)"),
+    ("en_f_jenny", "English · Female (Jenny - Friendly)"),
+    ("en_m_andrew", "English · Male (Andrew - Jarvis Style)"),
+    ("en_m_guy", "English · Male (Guy - Energetic)"),
+    ("ko_f_sweet", "한국어 · 여성 (상큼하고 다정한 톤)"),
+    ("ko_f_calm", "한국어 · 여성 (차분한 아나운서 톤)"),
+    ("ko_m_warm", "한국어 · 남성 (신뢰감 있는 톤)"),
+    ("ko_m_multi", "한국어 · 남성 (다국어 스마트 톤)"),
+    ("ja_f_nanami", "日本語 · 女性 (Nanami)"),
+    ("ja_m_keita", "日本語 · 男性 (Keita)"),
+    ("zh_f_xiaoxiao", "中文 · 女声 (Xiaoxiao)"),
+    ("zh_m_yunxi", "中文 · 男声 (Yunxi)"),
 ]
+
+I18N = {
+    "en": {
+        "win_title": "CMaid Settings",
+        "tab_general": "Assistant & Memory",
+        "tab_ai": "AI Model",
+        "tab_mcp": "MCP Integration",
+        "lang": "Language",
+        "name": "Assistant Name",
+        "persona": "Persona & Tone",
+        "greet": "Greeting Message (use \\n for newline)",
+        "ph": "Input Placeholder",
+        "diary": "Diary / Memory File",
+        "avatar": "Full-Body Image",
+        "icon": "Taskbar & Tray Icon",
+        "voice": "Voice Style",
+        "autostart": "Launch automatically at Windows startup",
+        "preview": "Preview",
+        "select": "Browse",
+        "change": "Change",
+        "reset": "Default",
+        "close": "Close",
+        "save": "Save",
+        "send": "Send",
+        "default_greet": "Hello! I'm CMaid, your desktop AI assistant.\nOpen Settings (⚙️) to add your API key and get started!",
+        "default_ph": "Type a command... (e.g. Check PC specs, Clean desktop)",
+        "saved_msg": "Settings saved! Updated immediately.",
+        "tray_toggle": "Show / Hide CMaid",
+        "tray_cfg": "Settings",
+        "tray_quit": "Quit",
+        "ai_svc": "AI Provider",
+        "base_url": "API Base URL",
+        "model": "Model Name",
+        "api_key": "API Key",
+        "mcp_enable": "Enable external MCP server (e.g. CHost /mcp)",
+        "mcp_test": "Test Connection",
+        "mcp_status": "Status",
+        "mcp_idle": "Not tested",
+    },
+    "ko": {
+        "win_title": "CMaid 상세 설정",
+        "tab_general": "비서 · 다이어리",
+        "tab_ai": "AI 모델",
+        "tab_mcp": "MCP 연동",
+        "lang": "언어 (Language)",
+        "name": "비서 이름",
+        "persona": "성격 · 말투 규칙",
+        "greet": "첫 인사말 (줄바꿈은 \\n)",
+        "ph": "채팅 입력창 안내 문구",
+        "diary": "다이어리 파일 경로",
+        "avatar": "전신 이미지",
+        "icon": "작업표시줄 · 트레이 아이콘",
+        "voice": "목소리 스타일 (남/여)",
+        "autostart": "PC 켤 때 우측 하단에 자동 실행",
+        "preview": "미리듣기",
+        "select": "선택",
+        "change": "변경",
+        "reset": "기본",
+        "close": "닫기",
+        "save": "저장하기",
+        "send": "보내기",
+        "default_greet": "안녕하세요! 데스크탑 AI 비서 CMaid입니다 🤖\n설정(⚙️)에서 API 키를 등록하고 무엇이든 시켜보세요!",
+        "default_ph": "명령을 입력하세요... (예: 내 PC 사양 확인, 바탕화면 정리)",
+        "saved_msg": "설정 저장 완료! 새 설정으로 바로 반영했어요 ✨",
+        "tray_toggle": "보이기 / 숨기기",
+        "tray_cfg": "설정",
+        "tray_quit": "완전 종료",
+        "ai_svc": "AI 서비스",
+        "base_url": "API Base URL",
+        "model": "모델 이름",
+        "api_key": "API Key",
+        "mcp_enable": "외부 MCP 서버 연동 활성화 (예: CHost /mcp)",
+        "mcp_test": "연결 테스트",
+        "mcp_status": "연결 상태",
+        "mcp_idle": "연결 전",
+    },
+    "ja": {
+        "win_title": "CMaid 設定",
+        "tab_general": "アシスタント・記録",
+        "tab_ai": "AIモデル",
+        "tab_mcp": "MCP連携",
+        "lang": "言語 (Language)",
+        "name": "アシスタント名",
+        "persona": "性格・口調",
+        "greet": "初期メッセージ (改行は \\n)",
+        "ph": "入力欄プレースホルダー",
+        "diary": "メモリファイル",
+        "avatar": "全身画像",
+        "icon": "タスクバー・トレイアイコン",
+        "voice": "音声スタイル",
+        "autostart": "Windows起動時に自動実行",
+        "preview": "試聴",
+        "select": "選択",
+        "change": "変更",
+        "reset": "初期",
+        "close": "閉じる",
+        "save": "保存",
+        "send": "送信",
+        "default_greet": "こんにちは！デスクトップAIアシスタント CMaid です 🤖\n設定(⚙️)からAPIキーを登録してお使いください！",
+        "default_ph": "コマンドを入力... (例: PCスペック確認)",
+        "saved_msg": "設定を保存しました！",
+        "tray_toggle": "表示 / 非表示",
+        "tray_cfg": "設定",
+        "tray_quit": "終了",
+        "ai_svc": "AIサービス",
+        "base_url": "API Base URL",
+        "model": "モデル名",
+        "api_key": "API Key",
+        "mcp_enable": "外部MCPサーバー連携を有効化 (例: CHost /mcp)",
+        "mcp_test": "接続テスト",
+        "mcp_status": "接続状態",
+        "mcp_idle": "未接続",
+    },
+    "zh": {
+        "win_title": "CMaid 设置",
+        "tab_general": "助手与记忆",
+        "tab_ai": "AI 模型",
+        "tab_mcp": "MCP 集成",
+        "lang": "语言 (Language)",
+        "name": "助手名称",
+        "persona": "性格与语气",
+        "greet": "欢迎语 (换行用 \\n)",
+        "ph": "输入框提示文本",
+        "diary": "记忆文件路径",
+        "avatar": "全身形象图片",
+        "icon": "任务栏与托盘图标",
+        "voice": "语音风格 (男/女)",
+        "autostart": "开机自动启动",
+        "preview": "试听",
+        "select": "选择",
+        "change": "更改",
+        "reset": "默认",
+        "close": "关闭",
+        "save": "保存",
+        "send": "发送",
+        "default_greet": "你好！我是桌面 AI 助手 CMaid 🤖\n请在设置(⚙️)中添加 API 密钥开始使用！",
+        "default_ph": "输入指令... (例如：查看电脑配置)",
+        "saved_msg": "设置已保存并立即生效！",
+        "tray_toggle": "显示 / 隐藏",
+        "tray_cfg": "设置",
+        "tray_quit": "退出",
+        "ai_svc": "AI 服务商",
+        "base_url": "API Base URL",
+        "model": "模型名称",
+        "api_key": "API Key",
+        "mcp_enable": "启用外部 MCP 服务器 (例如 CHost /mcp)",
+        "mcp_test": "测试连接",
+        "mcp_status": "状态",
+        "mcp_idle": "未测试",
+    },
+}
+
+
+def tr(cfg: dict, key: str) -> str:
+    lang = cfg.get("language", "en")
+    return I18N.get(lang, I18N["en"]).get(key, I18N["en"].get(key, key))
 
 PROVIDER_DEFAULTS = {
     "gemini": ("", "gemini-2.5-flash"),
@@ -214,6 +377,7 @@ class SettingsDialog(QDialog):
             QPushButton:hover { background: #f472b6; }
         """)
         cfg = cmaid_agent.load_config()
+        self.setWindowTitle(tr(cfg, "win_title") + " ⚙️")
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(16, 16, 16, 16)
         main_layout.setSpacing(14)
@@ -237,81 +401,88 @@ class SettingsDialog(QDialog):
         f1.setContentsMargins(10, 10, 10, 10)
         f1.setSpacing(11)
 
+        self.lang_combo = QComboBox()
+        for idx, (lc, llbl) in enumerate([("en", "English"), ("ko", "한국어 (Korean)"), ("ja", "日本語 (Japanese)"), ("zh", "中文 (Chinese)")]):
+            self.lang_combo.addItem(llbl, lc)
+            if lc == cfg.get("language", "en"):
+                self.lang_combo.setCurrentIndex(idx)
+        add_field(f1, tr(cfg, "lang"), self.lang_combo)
+
         self.name_edit = QLineEdit(cfg.get("assistant_name", "CMaid"))
-        add_field(f1, "비서 이름", self.name_edit)
+        add_field(f1, tr(cfg, "name"), self.name_edit)
 
         self.persona_edit = QTextEdit(cfg.get("persona_prompt", ""))
         self.persona_edit.setMinimumHeight(88)
         self.persona_edit.setFixedHeight(88)
-        add_field(f1, "성격 · 말투 규칙", self.persona_edit)
+        add_field(f1, tr(cfg, "persona"), self.persona_edit)
 
         self.greet_edit = QLineEdit(cfg.get("greeting_text", "").replace("\n", "\\n"))
-        add_field(f1, "첫 인사말 (줄바꿈은 \\n)", self.greet_edit)
+        add_field(f1, tr(cfg, "greet"), self.greet_edit)
 
-        self.ph_edit = QLineEdit(cfg.get("input_placeholder", "명령을 입력하세요..."))
-        add_field(f1, "채팅 입력창 안내 문구", self.ph_edit)
+        self.ph_edit = QLineEdit(cfg.get("input_placeholder", ""))
+        add_field(f1, tr(cfg, "ph"), self.ph_edit)
 
         diary_row = QHBoxLayout()
         diary_row.setSpacing(8)
         self.diary_edit = QLineEdit(cfg.get("diary_path", ""))
         diary_row.addWidget(self.diary_edit, 1)
-        d_btn = QPushButton("📖 선택")
+        d_btn = QPushButton("📖 " + tr(cfg, "select"))
         d_btn.setStyleSheet("background: #6366f1;")
-        d_btn.clicked.connect(lambda: self.pick_file(self.diary_edit, "다이어리 파일 선택", "Text/Markdown (*.md *.txt)"))
+        d_btn.clicked.connect(lambda: self.pick_file(self.diary_edit, "Select Diary", "Text/Markdown (*.md *.txt)"))
         diary_row.addWidget(d_btn)
-        add_field(f1, "다이어리 파일 경로", diary_row)
+        add_field(f1, tr(cfg, "diary"), diary_row)
 
         img_row = QHBoxLayout()
         img_row.setSpacing(8)
         self.img_edit = QLineEdit(cfg.get("avatar_image_path", ""))
-        self.img_edit.setPlaceholderText("기본 CMaid 로봇 이미지 사용 중")
+        self.img_edit.setPlaceholderText("Default CMaid Robot")
         img_row.addWidget(self.img_edit, 1)
-        pick_btn = QPushButton("🖼️ 변경")
+        pick_btn = QPushButton("🖼️ " + tr(cfg, "change"))
         pick_btn.setStyleSheet("background: #8b5cf6;")
-        pick_btn.clicked.connect(lambda: self.pick_file(self.img_edit, "전신 이미지 선택", "Images (*.png *.jpg *.jpeg *.webp)"))
-        reset_btn = QPushButton("기본")
+        pick_btn.clicked.connect(lambda: self.pick_file(self.img_edit, "Select Image", "Images (*.png *.jpg *.jpeg *.webp)"))
+        reset_btn = QPushButton(tr(cfg, "reset"))
         reset_btn.setStyleSheet("background: #475569;")
         reset_btn.clicked.connect(lambda: self.img_edit.setText(""))
         img_row.addWidget(pick_btn)
         img_row.addWidget(reset_btn)
-        add_field(f1, "전신 이미지", img_row)
+        add_field(f1, tr(cfg, "avatar"), img_row)
 
         ico_row = QHBoxLayout()
         ico_row.setSpacing(8)
         self.ico_edit = QLineEdit(cfg.get("icon_image_path", ""))
-        self.ico_edit.setPlaceholderText("기본 CMaid 아이콘 사용 중")
+        self.ico_edit.setPlaceholderText("Default CMaid Icon")
         ico_row.addWidget(self.ico_edit, 1)
-        ico_btn = QPushButton("✨ 변경")
+        ico_btn = QPushButton("✨ " + tr(cfg, "change"))
         ico_btn.setStyleSheet("background: #0ea5e9;")
-        ico_btn.clicked.connect(lambda: self.pick_file(self.ico_edit, "아이콘 이미지 선택", "Icons/Images (*.png *.ico *.jpg *.jpeg)"))
-        ico_rst = QPushButton("기본")
+        ico_btn.clicked.connect(lambda: self.pick_file(self.ico_edit, "Select Icon", "Icons/Images (*.png *.ico *.jpg *.jpeg)"))
+        ico_rst = QPushButton(tr(cfg, "reset"))
         ico_rst.setStyleSheet("background: #475569;")
         ico_rst.clicked.connect(lambda: self.ico_edit.setText(""))
         ico_row.addWidget(ico_btn)
         ico_row.addWidget(ico_rst)
-        add_field(f1, "작업표시줄 · 트레이 아이콘", ico_row)
+        add_field(f1, tr(cfg, "icon"), ico_row)
 
         voice_row = QHBoxLayout()
         voice_row.setSpacing(8)
         self.voice_combo = QComboBox()
-        cur_voice = cfg.get("voice_preset", "sunhi_sweet")
+        cur_voice = cfg.get("voice_preset", "en_f_aria")
         for idx, (k, label) in enumerate(VOICE_CHOICES):
             self.voice_combo.addItem(label, k)
             if k == cur_voice:
                 self.voice_combo.setCurrentIndex(idx)
         voice_row.addWidget(self.voice_combo, 1)
-        pre_btn = QPushButton("🔊 미리듣기")
+        pre_btn = QPushButton("🔊 " + tr(cfg, "preview"))
         pre_btn.setStyleSheet("background: #3b82f6;")
         pre_btn.clicked.connect(self.preview_voice)
         voice_row.addWidget(pre_btn)
-        add_field(f1, "목소리 스타일", voice_row)
+        add_field(f1, tr(cfg, "voice"), voice_row)
 
-        self.auto_chk = QCheckBox("PC 켤 때 우측 하단에 자동 실행")
+        self.auto_chk = QCheckBox(tr(cfg, "autostart"))
         self.auto_chk.setChecked(bool(cfg.get("auto_start", False)))
         f1.addWidget(self.auto_chk)
         f1.addStretch()
         tab1_scroll.setWidget(tab1)
-        tabs.addTab(tab1_scroll, "👤 비서 · 다이어리")
+        tabs.addTab(tab1_scroll, "👤 " + tr(cfg, "tab_general"))
 
         tab2 = QWidget()
         f2 = QVBoxLayout(tab2)
@@ -352,7 +523,7 @@ class SettingsDialog(QDialog):
         hint_lbl.setStyleSheet("color: #94a3b8; font-size: 12px; font-weight: normal;")
         f2.addWidget(hint_lbl)
         f2.addStretch()
-        tabs.addTab(tab2, "🧠 AI 모델")
+        tabs.addTab(tab2, "🧠 " + tr(cfg, "tab_ai"))
 
         tab3 = QWidget()
         f3 = QVBoxLayout(tab3)
@@ -384,15 +555,15 @@ class SettingsDialog(QDialog):
         test_row.addWidget(self.mcp_status, 1)
         add_field(f3, "연결 상태", test_row)
         f3.addStretch()
-        tabs.addTab(tab3, "🔌 MCP 연동")
+        tabs.addTab(tab3, "🔌 " + tr(cfg, "tab_mcp"))
 
         main_layout.addWidget(tabs)
 
         btn_row = QHBoxLayout()
-        close_btn = QPushButton("닫기")
+        close_btn = QPushButton(tr(cfg, "close"))
         close_btn.setStyleSheet("background: #334155;")
         close_btn.clicked.connect(self.reject)
-        save_btn = QPushButton("저장하기")
+        save_btn = QPushButton(tr(cfg, "save"))
         save_btn.clicked.connect(self.save)
         btn_row.addStretch()
         btn_row.addWidget(close_btn)
@@ -425,18 +596,24 @@ class SettingsDialog(QDialog):
 
     def preview_voice(self):
         if self.preview_fn:
-            preset = self.voice_combo.currentData()
-            sample = "안녕하세요, 이 목소리는 어떠세요? 마음에 드셨으면 좋겠어요!"
-            if preset == "nanami_jp":
+            preset = self.voice_combo.currentData() or "en_f_aria"
+            if preset.startswith("ko_"):
+                sample = "안녕하세요! 이 목소리는 어떠세요? 마음에 드셨으면 좋겠어요!"
+            elif preset.startswith("ja_"):
                 sample = "こんにちは、この声はいかがですか？"
+            elif preset.startswith("zh_"):
+                sample = "你好！你觉得这个声音怎么样？"
+            else:
+                sample = "Hello! I am CMaid, your desktop AI assistant. How does this voice sound?"
             self.preview_fn(sample, preset)
 
     def save(self):
         cfg = cmaid_agent.load_config()
+        cfg["language"] = self.lang_combo.currentData()
         cfg["assistant_name"] = self.name_edit.text().strip() or "CMaid"
         cfg["persona_prompt"] = self.persona_edit.toPlainText().strip()
         cfg["greeting_text"] = self.greet_edit.text().replace("\\n", "\n")
-        cfg["input_placeholder"] = self.ph_edit.text().strip() or "명령을 입력하세요..."
+        cfg["input_placeholder"] = self.ph_edit.text().strip()
         cfg["diary_path"] = self.diary_edit.text().strip()
         cfg["avatar_image_path"] = self.img_edit.text().strip()
         cfg["icon_image_path"] = self.ico_edit.text().strip()
@@ -485,7 +662,7 @@ class CMaidDesktop(QWidget):
         self.place_bottom_right()
 
         cfg = cmaid_agent.load_config()
-        greet = cfg.get("greeting_text") or "안녕하세요! 데스크탑 AI 비서 CMaid입니다 🤖"
+        greet = cfg.get("greeting_text") or tr(cfg, "default_greet")
         self.add_bubble("ai", greet)
 
     def resolve_icon(self) -> QIcon:
@@ -574,7 +751,7 @@ class CMaidDesktop(QWidget):
 
         cfg = cmaid_agent.load_config()
         self.inp = QLineEdit()
-        self.inp.setPlaceholderText(cfg.get("input_placeholder") or "명령을 입력하세요...")
+        self.inp.setPlaceholderText(cfg.get("input_placeholder") or tr(cfg, "default_ph"))
         self.inp.setStyleSheet("""
             QLineEdit {
                 background: transparent; border: none; color: #ffffff;
@@ -584,10 +761,10 @@ class CMaidDesktop(QWidget):
         self.inp.returnPressed.connect(self.on_send)
         bar_layout.addWidget(self.inp, 1)
 
-        send_btn = QPushButton("보내기")
-        send_btn.setFixedHeight(36)
-        send_btn.setCursor(Qt.PointingHandCursor)
-        send_btn.setStyleSheet("""
+        self.send_btn = QPushButton(tr(cfg, "send"))
+        self.send_btn.setFixedHeight(36)
+        self.send_btn.setCursor(Qt.PointingHandCursor)
+        self.send_btn.setStyleSheet("""
             QPushButton {
                 background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #06b6d4, stop:1 #6366f1);
                 color: #fff; border: none; border-radius: 18px;
@@ -595,8 +772,8 @@ class CMaidDesktop(QWidget):
             }
             QPushButton:hover { background: #22d3ee; }
         """)
-        send_btn.clicked.connect(self.on_send)
-        bar_layout.addWidget(send_btn)
+        self.send_btn.clicked.connect(self.on_send)
+        bar_layout.addWidget(self.send_btn)
 
         self.tts_btn = QPushButton("🔊")
         self.tts_btn.setFixedSize(36, 36)
@@ -848,10 +1025,11 @@ class CMaidDesktop(QWidget):
         dlg = SettingsDialog(self, preview_fn=self.play_tts)
         if dlg.exec():
             cfg = cmaid_agent.load_config()
-            self.inp.setPlaceholderText(cfg.get("input_placeholder") or "명령을 입력하세요...")
+            self.inp.setPlaceholderText(cfg.get("input_placeholder") or tr(cfg, "default_ph"))
+            self.send_btn.setText(tr(cfg, "send"))
             self.load_avatar_image()
             self.apply_custom_icon()
-            self.add_bubble("ai", "설정 저장 완료! 새 설정으로 바로 반영했어요 ✨")
+            self.add_bubble("ai", tr(cfg, "saved_msg"))
 
     def on_send(self):
         txt = self.inp.text().strip()

@@ -37,7 +37,7 @@ import cmaid_agent
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_FULLBODY = BASE_DIR / "cmaid_robot.png"
 DEFAULT_ICON = BASE_DIR / "cmaid_icon.png"
-PORT = cmaid_agent.PORT
+PORT = cmaid_agent.PORT  # Updated dynamically at startup by start_embedded_backend()
 
 class VoiceWaveWidget(QWidget):
     """Neon glowing audio waveform visualizer active while CMaid speaks."""
@@ -1047,12 +1047,11 @@ class CMaidDesktop(QWidget):
 
 
 def start_embedded_backend():
-    try:
-        server = ThreadingHTTPServer(("127.0.0.1", PORT), cmaid_agent.Handler)
-        t = threading.Thread(target=server.serve_forever, daemon=True)
-        t.start()
-    except OSError:
-        pass
+    global PORT
+    server = ThreadingHTTPServer(("127.0.0.1", 0), cmaid_agent.Handler)
+    PORT = server.server_port
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
 
 
 if __name__ == "__main__":
